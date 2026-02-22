@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Hábitos">
+<title>Hábitos</title>
+<style>
+  :root {
+    --bg: #F2F2F7;
+    --card: #FFFFFF;
+    --primary: #007AFF;
+    --primary-light: #E5F0FF;
+    --success: #34C759;
+    --warning: #FF9500;
+    --danger: #FF3B30;
+    --purple: #AF52DE;
+    --label: #000000;
+    --label2: #3C3C43;
+    --label3: rgba(60,60,67,0.6);
+    --label4: rgba(60,60,67,0.18);
+    --separator: rgba(60,60,67,0.2);
+    --fill: rgba(120,120,128,0.12);
+    --fill2: rgba(120,120,128,0.08);
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.08);
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+    --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+    --tab-height: 83px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--label);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-x: hidden;
+  }
+
+  .phone-wrap {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* SCROLL AREA */
+  .scroll-area {
+    height: calc(100vh - var(--tab-height));
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    padding-bottom: 20px;
+  }
+  .scroll-area::-webkit-scrollbar { display: none; }
+
+  /* HEADER */
+  .header {
+    background: rgba(242,242,247,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 56px 20px 16px;
+    border-bottom: 0.5px solid var(--separator);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .header-week {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  .header-date {
+    font-size: 13px;
+    color: var(--label3);
+    margin-top: 2px;
+    text-transform: capitalize;
+  }
+  .header-settings-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--fill);
+    border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+  }
+  .header-stats {
+    display: flex;
+    gap: 10px;
+  }
+  .stat-pill {
+    flex: 1;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 10px 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-label { font-size: 11px; color: var(--label3); font-weight: 500; text-transform: uppercase; letter-spacing: 0.3px; }
+  .stat-value { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .stat-sub { font-size: 11px; color: var(--label3); }
+
+  /* SECTION */
+  .section { padding: 20px 16px 0; }
+  .section-title {
+    font-size: 20px; font-weight: 700; margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+
+  /* SPIRITUAL BLOCK */
+  .spiritual-block {
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border: 1.5px solid #AF52DE33;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .spiritual-block::before {
+    content: '✦';
+    position: absolute;
+    right: 16px; top: 12px;
+    font-size: 20px;
+    color: var(--purple);
+    opacity: 0.5;
+  }
+  .spiritual-title {
+    font-size: 13px; font-weight: 600; color: var(--purple);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .spiritual-name {
+    font-size: 16px; font-weight: 600; margin-bottom: 12px;
+    padding-right: 30px;
+  }
+  .segment-control {
+    display: flex;
+    background: rgba(175,82,222,0.1);
+    border-radius: 9px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .segment-btn {
+    flex: 1;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 7px;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--purple);
+  }
+  .segment-btn.active {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 2px 8px rgba(175,82,222,0.35);
+  }
+  .spiritual-status {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--label3);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .spiritual-status.done { color: var(--purple); font-weight: 500; }
+
+  /* HABIT CARD */
+  .habit-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s, opacity 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .habit-card.completed { opacity: 0.75; }
+  .habit-card.completed::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--success);
+    border-radius: 3px 0 0 3px;
+  }
+  .habit-card:active { transform: scale(0.98); }
+  .habit-emoji { font-size: 24px; flex-shrink: 0; }
+  .habit-info { flex: 1; min-width: 0; }
+  .habit-name {
+    font-size: 15px; font-weight: 500;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .habit-meta { font-size: 12px; color: var(--label3); margin-top: 2px; }
+  .habit-streak {
+    font-size: 12px; color: var(--warning); font-weight: 600;
+    display: flex; align-items: center; gap: 3px;
+  }
+  .habit-actions { display: flex; align-items: center; gap: 8px; }
+
+  /* TOGGLE */
+  .toggle {
+    width: 51px; height: 31px;
+    background: var(--fill);
+    border-radius: 16px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.25s;
+    flex-shrink: 0;
+    border: none;
+    outline: none;
+  }
+  .toggle.on { background: var(--success); }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    width: 27px; height: 27px;
+    background: white;
+    border-radius: 50%;
+    top: 2px; left: 2px;
+    transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .toggle.on::after { transform: translateX(20px); }
+
+  .info-btn {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--fill);
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--label3);
+    flex-shrink: 0;
+  }
+
+  /* EXTRA BADGE */
+  .extra-badge {
+    font-size: 11px;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  /* ADD HABIT BTN */
+  .add-habit-btn {
+    background: var(--card);
+    border: 1.5px dashed var(--separator);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    color: var(--primary);
+    font-family: var(--font);
+    font-size: 15px; font-weight: 500;
+    width: 100%;
+    transition: background 0.15s;
+  }
+  .add-habit-btn:active { background: var(--fill); }
+
+  /* WEEK GRID */
+  .week-grid {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 12px;
+  }
+  .week-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .week-day {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .week-day-label {
+    font-size: 11px; color: var(--label3); font-weight: 500;
+    text-transform: uppercase;
+  }
+  .week-day-num {
+    font-size: 15px; font-weight: 600;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .week-day-num.today {
+    background: var(--primary);
+    color: white;
+  }
+  .week-day-num.past { color: var(--label); }
+  .week-day-num.future { color: var(--label4); }
+  .week-dots {
+    display: flex; gap: 2px; margin-top: 2px;
+  }
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--fill);
+  }
+  .dot.habit { background: var(--success); }
+  .dot.spiritual { background: var(--purple); }
+  .dot.alcohol { background: var(--warning); }
+
+  /* INSIGHTS */
+  .insight-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow-sm);
+  }
+  .insight-label { font-size: 12px; color: var(--label3); font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px; }
+  .insight-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .insight-row:last-child { margin-bottom: 0; }
+  .insight-bar-wrap {
+    flex: 1;
+    height: 6px;
+    background: var(--fill);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .insight-bar {
+    height: 100%;
+    background: var(--success);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+  .insight-name { font-size: 14px; font-weight: 500; width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .insight-pct { font-size: 13px; font-weight: 600; color: var(--label3); width: 36px; text-align: right; }
+
+  /* ALCOHOL */
+  .alcohol-card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 12px;
+  }
+  .alcohol-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .alcohol-sub { font-size: 13px; color: var(--label3); margin-bottom: 14px; }
+  .alcohol-options {
+    display: flex; gap: 8px; margin-bottom: 10px;
+  }
+  .alcohol-btn {
+    flex: 1;
+    padding: 10px 6px;
+    border-radius: 10px;
+    border: 1.5px solid var(--separator);
+    background: transparent;
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 13px; font-weight: 500;
+    color: var(--label2);
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    transition: all 0.2s;
+  }
+  .alcohol-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .alcohol-btn span:first-child { font-size: 22px; }
+  .alcohol-note {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--separator);
+    border-radius: 10px;
+    font-family: var(--font);
+    font-size: 14px;
+    background: var(--fill2);
+    color: var(--label);
+    outline: none;
+    margin-top: 6px;
+    resize: none;
+  }
+  .alcohol-note:focus { border-color: var(--primary); background: var(--card); }
+  .alcohol-summary {
+    display: flex; gap: 8px; margin-top: 12px;
+  }
+  .alc-sum-item {
+    flex: 1;
+    background: var(--fill2);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .alc-sum-emoji { font-size: 18px; }
+  .alc-sum-count { font-size: 18px; font-weight: 700; display: block; }
+  .alc-sum-label { font-size: 11px; color: var(--label3); }
+
+  /* CRYPTO NEWS */
+  .news-filters {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .news-filters::-webkit-scrollbar { display: none; }
+  .filter-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--separator);
+    background: var(--card);
+    font-family: var(--font);
+    font-size: 13px; font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+  }
+  .news-list { margin-top: 12px; }
+  .news-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.15s;
+  }
+  .news-card:active { transform: scale(0.98); }
+  .news-source {
+    font-size: 11px; font-weight: 600; color: var(--primary);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .news-headline {
+    font-size: 15px; font-weight: 600; line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  .news-meta { font-size: 12px; color: var(--label3); display: flex; justify-content: space-between; align-items: center; }
+  .news-arrow { font-size: 14px; color: var(--label4); }
+  .news-demo-notice {
+    background: #FFF8E7;
+    border: 1px solid #FFD60A44;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #8B6914;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* TAB BAR */
+  .tab-bar {
+    position: fixed;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%; max-width: 430px;
+    height: var(--tab-height);
+    background: rgba(242,242,247,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 0.5px solid var(--separator);
+    display: flex;
+    z-index: 200;
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+  }
+  .tab-btn {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 6px 0 0;
+    transition: opacity 0.15s;
+  }
+  .tab-icon { font-size: 22px; transition: transform 0.2s; }
+  .tab-label { font-size: 10px; font-weight: 500; color: var(--label3); }
+  .tab-btn.active .tab-label { color: var(--primary); }
+  .tab-btn.active .tab-icon { transform: scale(1.1); }
+
+  /* SCREENS */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* PROGRESS RING */
+  .progress-ring-wrap {
+    display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px;
+    position: relative;
+  }
+  .progress-ring-wrap .ring-label {
+    position: absolute;
+    font-size: 12px; font-weight: 700;
+    color: var(--primary);
+  }
+
+  /* MODAL */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1000;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    animation: fadeIn 0.2s;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 430px;
+    background: var(--card);
+    border-radius: 20px 20px 0 0;
+    padding: 16px 20px 40px;
+    animation: slideUp 0.3s cubic-bezier(.34,1.2,.64,1);
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .modal-handle {
+    width: 36px; height: 4px;
+    background: var(--separator);
+    border-radius: 2px;
+    margin: 0 auto 16px;
+  }
+  .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+  .modal-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--separator);
+  }
+  .modal-row:last-child { border-bottom: none; }
+  .modal-row-label { font-size: 15px; }
+  .modal-row-value { font-size: 15px; color: var(--label3); }
+  .form-group { margin-bottom: 14px; }
+  .form-label { font-size: 13px; font-weight: 500; color: var(--label3); margin-bottom: 6px; display: block; }
+  .form-input {
+    width: 100%; padding: 11px 14px;
+    border: 1px solid var(--separator);
+    border-radius: 10px;
+    font-family: var(--font);
+    font-size: 15px;
+    background: var(--fill2);
+    color: var(--label);
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--primary); background: white; }
+  .btn-primary {
+    width: 100%; padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none; border-radius: 12px;
+    font-family: var(--font);
+    font-size: 16px; font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:active { opacity: 0.8; }
+  .btn-danger {
+    width: 100%; padding: 14px;
+    background: #FFF0F0;
+    color: var(--danger);
+    border: none; border-radius: 12px;
+    font-family: var(--font);
+    font-size: 16px; font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .btn-secondary {
+    width: 100%; padding: 14px;
+    background: var(--fill);
+    color: var(--label);
+    border: none; border-radius: 12px;
+    font-family: var(--font);
+    font-size: 16px; font-weight: 500;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+
+  /* STREAK BADGE */
+  .streak-badge {
+    background: linear-gradient(135deg, #FF9500, #FF6B00);
+    color: white;
+    font-size: 12px; font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 10px;
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+
+  /* SETTINGS SWITCH */
+  .settings-section {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .settings-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 0.5px solid var(--separator);
+  }
+  .settings-row:last-child { border-bottom: none; }
+  .settings-row-label { font-size: 15px; }
+  .settings-row-sub { font-size: 12px; color: var(--label3); margin-top: 1px; }
+
+  .ios-switch {
+    width: 51px; height: 31px;
+    background: var(--fill);
+    border-radius: 16px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.25s;
+    border: none;
+    flex-shrink: 0;
+  }
+  .ios-switch.on { background: var(--success); }
+  .ios-switch::after {
+    content: '';
+    position: absolute;
+    width: 27px; height: 27px;
+    background: white;
+    border-radius: 50%;
+    top: 2px; left: 2px;
+    transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .ios-switch.on::after { transform: translateX(20px); }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center; padding: 30px 20px;
+    color: var(--label3);
+  }
+  .empty-state .emoji { font-size: 40px; margin-bottom: 8px; }
+  .empty-state p { font-size: 14px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes checkBounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  .bounce { animation: checkBounce 0.3s ease; }
+
+  /* CONFETTI DOT */
+  @keyframes confettiPop {
+    0% { transform: scale(0) rotate(0deg); opacity: 1; }
+    100% { transform: scale(1.5) rotate(180deg); opacity: 0; }
+  }
+
+  /* WEEK PROGRESS BAR */
+  .week-progress {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow-sm);
+  }
+  .week-progress-label { font-size: 13px; color: var(--label3); margin-bottom: 8px; }
+  .progress-bar-wrap {
+    height: 8px; background: var(--fill); border-radius: 4px; overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%; background: linear-gradient(90deg, var(--primary), var(--success));
+    border-radius: 4px;
+    transition: width 0.6s ease;
+  }
+  .progress-bar.spiritual { background: linear-gradient(90deg, var(--purple), #C77DFF); }
+  .week-progress-pct { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+
+  /* NEWS LOADING */
+  .news-loading {
+    text-align: center; padding: 20px;
+    color: var(--label3); font-size: 14px;
+  }
+  .spin {
+    display: inline-block;
+    animation: spin 1s linear infinite;
+    font-size: 20px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* FLOATING TOAST */
+  .toast {
+    position: fixed;
+    bottom: calc(var(--tab-height) + 12px);
+    left: 50%; transform: translateX(-50%) translateY(20px);
+    background: rgba(30,30,30,0.92);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px; font-weight: 500;
+    z-index: 2000;
+    opacity: 0;
+    transition: all 0.3s;
+    white-space: nowrap;
+    max-width: calc(100% - 40px);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* HISTORY MINI */
+  .history-dots {
+    display: flex; gap: 3px; flex-wrap: wrap; margin-top: 6px;
+  }
+  .h-dot {
+    width: 10px; height: 10px; border-radius: 2px;
+    background: var(--fill);
+  }
+  .h-dot.done { background: var(--success); }
+  .h-dot.today-dot { outline: 2px solid var(--primary); }
+</style>
+</head>
+<body>
+<div class="phone-wrap">
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- SCREEN: HOY -->
+  <div class="screen active" id="screen-hoy">
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <div class="header-week" id="header-week-title">Esta semana</div>
+          <div class="header-date" id="header-date"></div>
+        </div>
+        <button class="header-settings-btn" onclick="openSettings()">⚙️</button>
+      </div>
+      <div class="header-stats">
+        <div class="stat-pill">
+          <div class="stat-label">Hoy</div>
+          <div class="stat-value" id="stat-today-count">0/4</div>
+          <div class="stat-sub" id="stat-today-pct">0%</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Semana</div>
+          <div class="stat-value" id="stat-week-pct">0%</div>
+          <div class="stat-sub" id="stat-week-days">0 días activos</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Racha</div>
+          <div class="stat-value" id="stat-streak">0🔥</div>
+          <div class="stat-sub">días seguidos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-area">
+      <div class="section">
+        <div class="section-title">Hoy</div>
+
+        <!-- SPIRITUAL FIXED -->
+        <div class="spiritual-block" id="spiritual-block">
+          <div class="spiritual-title">Hábito espiritual</div>
+          <div class="spiritual-name">Misa o Comuniones espirituales</div>
+          <div class="segment-control">
+            <button class="segment-btn" id="btn-misa" onclick="selectSpiritual('misa')">🕊 Misa</button>
+            <button class="segment-btn" id="btn-comunion" onclick="selectSpiritual('comunion')">✝️ Comuniones esp.</button>
+          </div>
+          <div class="spiritual-status" id="spiritual-status">
+            <span>—</span>
+          </div>
+        </div>
+
+        <!-- HABITS LIST -->
+        <div id="habits-list"></div>
+
+        <!-- ADD HABIT -->
+        <button class="add-habit-btn" onclick="openAddHabit()">
+          <span style="font-size:20px;">＋</span>
+          Añadir hábito
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN: SEMANA -->
+  <div class="screen" id="screen-semana">
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <div class="header-week">Semana</div>
+          <div class="header-date" id="week-range-label"></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-area">
+      <div class="section">
+        <div class="section-title">Progreso semanal</div>
+        <div id="week-progress-cards"></div>
+        <div class="week-grid">
+          <div class="week-days" id="week-days-grid"></div>
+        </div>
+
+        <div class="section-title" style="margin-top:16px;">Alcohol esta semana</div>
+        <div class="alcohol-card">
+          <div class="alcohol-title">Registro de consumo</div>
+          <div class="alcohol-sub">Solo para ti, sin juicios 🫙</div>
+          <div id="alcohol-day-log"></div>
+          <div class="alcohol-summary" id="alcohol-summary"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN: INSIGHTS -->
+  <div class="screen" id="screen-insights">
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <div class="header-week">Insights</div>
+          <div class="header-date">Tu consistencia esta semana</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-area">
+      <div class="section" id="insights-content"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN: CRIPTO -->
+  <div class="screen" id="screen-cripto">
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <div class="header-week">Cripto News</div>
+          <div class="header-date" id="news-updated-label">Actualizando…</div>
+        </div>
+        <button class="header-settings-btn" onclick="refreshNews()" id="news-refresh-btn">🔄</button>
+      </div>
+      <div class="news-filters" id="news-filters"></div>
+    </div>
+    <div class="scroll-area">
+      <div class="section">
+        <div id="news-demo-notice"></div>
+        <div id="news-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB BAR -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('hoy',this)">
+      <span class="tab-icon">☀️</span>
+      <span class="tab-label">Hoy</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('semana',this)">
+      <span class="tab-icon">📅</span>
+      <span class="tab-label">Semana</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('insights',this)">
+      <span class="tab-icon">📊</span>
+      <span class="tab-label">Insights</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('cripto',this)">
+      <span class="tab-icon">₿</span>
+      <span class="tab-label">Cripto</span>
+    </button>
+  </div>
+
+</div>
+
+<!-- MODALS -->
+<!-- Settings Modal -->
+<div class="modal-backdrop" id="modal-settings">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Ajustes</div>
+    <div class="settings-section">
+      <div class="settings-row">
+        <div>
+          <div class="settings-row-label">Modo flexible</div>
+          <div class="settings-row-sub">Meta: 3 hábitos + 1 espiritual/día</div>
+        </div>
+        <button class="ios-switch" id="switch-flexible" onclick="toggleFlexible()"></button>
+      </div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-row-label">Hábitos por día (meta)</div>
+          <div class="settings-row-sub">Modo flexible</div>
+        </div>
+        <input type="number" id="input-daily-goal" min="1" max="10" value="3"
+          style="width:50px;text-align:center;border:1px solid var(--separator);border-radius:8px;padding:5px;font-family:var(--font);font-size:15px;background:var(--fill2);outline:none;"
+          onchange="saveDailyGoal(this.value)">
+      </div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-row">
+        <div class="settings-row-label" style="color:var(--danger)">Resetear semana</div>
+        <button class="info-btn" onclick="confirmResetWeek()">🗑</button>
+      </div>
+    </div>
+    <button class="btn-secondary" onclick="closeModal('modal-settings')">Cerrar</button>
+  </div>
+</div>
+
+<!-- Add/Edit Habit Modal -->
+<div class="modal-backdrop" id="modal-add-habit">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modal-habit-title">Nuevo hábito</div>
+    <div class="form-group">
+      <label class="form-label">Nombre</label>
+      <input class="form-input" id="input-habit-name" placeholder="Nombre del hábito" maxlength="60">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Emoji (opcional)</label>
+      <input class="form-input" id="input-habit-emoji" placeholder="📚" maxlength="4">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Meta (opcional, ej: 30 min / 5 km)</label>
+      <input class="form-input" id="input-habit-goal" placeholder="ej: 30 min" maxlength="30">
+    </div>
+    <button class="btn-primary" id="btn-save-habit" onclick="saveHabit()">Guardar</button>
+    <button class="btn-danger" id="btn-delete-habit" onclick="deleteHabitConfirm()" style="display:none;">Eliminar hábito</button>
+    <button class="btn-secondary" onclick="closeModal('modal-add-habit')">Cancelar</button>
+  </div>
+</div>
+
+<!-- Habit Detail Modal -->
+<div class="modal-backdrop" id="modal-habit-detail">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div id="modal-detail-content"></div>
+    <button class="btn-secondary" onclick="closeModal('modal-habit-detail')">Cerrar</button>
+  </div>
+</div>
+
+<script>
+// ==================== DATA STRUCTURES ====================
+const EMOJIS = ['📚','🏃','🙏','✝️','⛪','👔','💻','🎧','📈','🌍','💪','🧘','🍎','💊','📝','🎯'];
+
+const DEFAULT_HABITS = [
+  { id: 'h1', name: 'Lectura cultural', emoji: '📚', goal: '' },
+  { id: 'h2', name: 'Deporte en caminadora', emoji: '🏃', goal: '30 min' },
+  { id: 'h3', name: 'Correr 5km afuera', emoji: '👟', goal: '5 km' },
+  { id: 'h4', name: 'Oración mental', emoji: '🙏', goal: '' },
+  { id: 'h5', name: 'Examen de conciencia', emoji: '🕯️', goal: '' },
+  // h6 = spiritual, handled separately
+  { id: 'h7', name: 'Mantener ordenado mi closet', emoji: '👔', goal: '' },
+  { id: 'h8', name: 'Curso de Coursera', emoji: '💻', goal: '' },
+  { id: 'h9', name: 'Escuchar podcast en inglés', emoji: '🎧', goal: '' },
+  { id: 'h10', name: 'Ver noticias cripto relevantes', emoji: '₿', goal: '' },
+];
+
+// State
+let state = {
+  habits: [],
+  checks: {}, // { "YYYY-MM-DD": { habitId: true } }
+  spiritual: {}, // { "YYYY-MM-DD": 'misa'|'comunion'|null }
+  alcohol: {}, // { "YYYY-MM-DD": { type: 'cerveza'|'whisky'|'nada', note: '' } }
+  flexibleMode: true,
+  dailyGoal: 3,
+  newsFilter: 'all',
+  streaks: {}, // computed on load
+};
+
+let editingHabitId = null;
+
+// ==================== STORAGE ====================
+function saveState() {
+  localStorage.setItem('habitos_state', JSON.stringify(state));
+}
+
+function loadState() {
+  const saved = localStorage.getItem('habitos_state');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed };
+    } catch(e) {}
+  }
+  if (!state.habits || state.habits.length === 0) {
+    state.habits = DEFAULT_HABITS.map(h => ({...h}));
+  }
+}
+
+// ==================== DATE HELPERS ====================
+function todayStr() {
+  const d = new Date();
+  return d.toISOString().split('T')[0];
+}
+
+function getWeekDays() {
+  const today = new Date();
+  const day = today.getDay(); // 0=Sun
+  const mon = new Date(today);
+  mon.setDate(today.getDate() - ((day + 6) % 7));
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(mon);
+    d.setDate(mon.getDate() + i);
+    days.push(d.toISOString().split('T')[0]);
+  }
+  return days;
+}
+
+function formatDate(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  return d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+
+function shortDay(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  return d.toLocaleDateString('es-MX', { weekday: 'short' }).charAt(0).toUpperCase();
+}
+
+function dayNum(dateStr) {
+  return new Date(dateStr + 'T12:00:00').getDate();
+}
+
+// ==================== STATS ====================
+function getTodayStats() {
+  const today = todayStr();
+  const checks = state.checks[today] || {};
+  const spiritualDone = !!state.spiritual[today];
+  const checkedIds = Object.keys(checks).filter(id => checks[id]);
+  const regularDone = checkedIds.length;
+  const flexGoal = state.dailyGoal;
+  const totalGoal = flexGoal + 1;
+  const flexDone = Math.min(regularDone, flexGoal) + (spiritualDone ? 1 : 0);
+  const flexPct = Math.round((flexDone / totalGoal) * 100);
+  return { regularDone, spiritualDone, flexDone, flexGoal, totalGoal, flexPct, checkedIds };
+}
+
+function getWeekStats() {
+  const days = getWeekDays();
+  const today = todayStr();
+  let flexTotal = 0, flexDone = 0;
+  let completeDone = 0, completeTotal = 0;
+  let activeDays = 0;
+  const totalHabits = state.habits.length;
+  const flexGoal = state.dailyGoal;
+
+  for (const d of days) {
+    if (d > today) continue;
+    const checks = state.checks[d] || {};
+    const spiritualDone = !!state.spiritual[d];
+    const checkedCount = Object.values(checks).filter(Boolean).length;
+    const anyDone = checkedCount > 0 || spiritualDone;
+    if (anyDone) activeDays++;
+
+    // Flexible
+    flexTotal += flexGoal + 1;
+    flexDone += Math.min(checkedCount, flexGoal) + (spiritualDone ? 1 : 0);
+
+    // Complete
+    completeTotal += totalHabits + 1; // +1 spiritual
+    completeDone += checkedCount + (spiritualDone ? 1 : 0);
+  }
+  const pct = state.flexibleMode
+    ? (flexTotal > 0 ? Math.round((flexDone / flexTotal) * 100) : 0)
+    : (completeTotal > 0 ? Math.round((completeDone / completeTotal) * 100) : 0);
+  return { pct, activeDays, flexDone, flexTotal };
+}
+
+function getStreak() {
+  const today = todayStr();
+  let streak = 0;
+  let d = new Date(today + 'T12:00:00');
+  while (true) {
+    const ds = d.toISOString().split('T')[0];
+    const checks = state.checks[ds] || {};
+    const spiritual = !!state.spiritual[ds];
+    const anyDone = Object.values(checks).some(Boolean) || spiritual;
+    if (!anyDone) break;
+    streak++;
+    d.setDate(d.getDate() - 1);
+  }
+  return streak;
+}
+
+function getHabitConsistency() {
+  const days = getWeekDays();
+  const today = todayStr();
+  const pastDays = days.filter(d => d <= today);
+  return state.habits.map(h => {
+    const done = pastDays.filter(d => state.checks[d] && state.checks[d][h.id]).length;
+    return { ...h, done, total: pastDays.length, pct: pastDays.length > 0 ? Math.round((done / pastDays.length) * 100) : 0 };
+  }).sort((a, b) => b.pct - a.pct);
+}
+
+function getHabitStreak(habitId) {
+  const today = todayStr();
+  let streak = 0;
+  let d = new Date(today + 'T12:00:00');
+  while (true) {
+    const ds = d.toISOString().split('T')[0];
+    if (state.checks[ds] && state.checks[ds][habitId]) {
+      streak++;
+      d.setDate(d.getDate() - 1);
+    } else break;
+  }
+  return streak;
+}
+
+// ==================== RENDER ====================
+function renderHeader() {
+  const today = todayStr();
+  const d = new Date(today + 'T12:00:00');
+  document.getElementById('header-date').textContent = d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  const days = getWeekDays();
+  const start = new Date(days[0] + 'T12:00:00');
+  const end = new Date(days[6] + 'T12:00:00');
+  document.getElementById('header-week-title').textContent =
+    `Semana del ${start.getDate()} al ${end.getDate()} ${end.toLocaleDateString('es-MX',{month:'short'})}`;
+
+  const ts = getTodayStats();
+  document.getElementById('stat-today-count').textContent =
+    state.flexibleMode ? `${ts.flexDone}/${ts.totalGoal}` : `${ts.regularDone + (ts.spiritualDone?1:0)}/${state.habits.length + 1}`;
+  document.getElementById('stat-today-pct').textContent = `${ts.flexPct}%`;
+
+  const ws = getWeekStats();
+  document.getElementById('stat-week-pct').textContent = `${ws.pct}%`;
+  document.getElementById('stat-week-days').textContent = `${ws.activeDays} días activos`;
+
+  const streak = getStreak();
+  document.getElementById('stat-streak').textContent = `${streak}🔥`;
+}
+
+function renderSpiritual() {
+  const today = todayStr();
+  const sel = state.spiritual[today];
+  document.getElementById('btn-misa').classList.toggle('active', sel === 'misa');
+  document.getElementById('btn-comunion').classList.toggle('active', sel === 'comunion');
+  const status = document.getElementById('spiritual-status');
+  if (sel === 'misa') {
+    status.className = 'spiritual-status done';
+    status.innerHTML = '✓ Misa — cumplido hoy';
+  } else if (sel === 'comunion') {
+    status.className = 'spiritual-status done';
+    status.innerHTML = '✓ Comuniones espirituales — cumplido hoy';
+  } else {
+    status.className = 'spiritual-status';
+    status.innerHTML = '— Aún no registrado hoy';
+  }
+}
+
+function renderHabits() {
+  const today = todayStr();
+  const checks = state.checks[today] || {};
+  const container = document.getElementById('habits-list');
+  container.innerHTML = '';
+
+  state.habits.forEach(h => {
+    const done = !!checks[h.id];
+    const streak = getHabitStreak(h.id);
+    const div = document.createElement('div');
+    div.className = `habit-card${done ? ' completed' : ''}`;
+    div.innerHTML = `
+      <span class="habit-emoji">${h.emoji || '📌'}</span>
+      <div class="habit-info">
+        <div class="habit-name">${h.name}</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:3px;">
+          ${h.goal ? `<span class="habit-meta">🎯 ${h.goal}</span>` : ''}
+          ${streak >= 2 ? `<span class="streak-badge">🔥 ${streak}</span>` : ''}
+          ${done && !state.flexibleMode ? '' : ''}
+        </div>
+      </div>
+      <div class="habit-actions">
+        <button class="info-btn" onclick="openHabitDetail('${h.id}')">ⓘ</button>
+        <button class="toggle${done ? ' on' : ''}" onclick="toggleHabit('${h.id}')"></button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function renderAll() {
+  renderHeader();
+  renderSpiritual();
+  renderHabits();
+}
+
+// ==================== ACTIONS ====================
+function toggleHabit(habitId) {
+  const today = todayStr();
+  if (!state.checks[today]) state.checks[today] = {};
+  const was = !!state.checks[today][habitId];
+  state.checks[today][habitId] = !was;
+  saveState();
+  renderAll();
+  if (!was) showToast('¡Hábito completado! ✅');
+}
+
+function selectSpiritual(type) {
+  const today = todayStr();
+  if (state.spiritual[today] === type) {
+    state.spiritual[today] = null; // deselect
+    showToast('Registro espiritual eliminado');
+  } else {
+    state.spiritual[today] = type;
+    showToast(type === 'misa' ? '✝️ Misa registrada' : '🕊 Comuniones espirituales registradas');
+  }
+  saveState();
+  renderAll();
+}
+
+// ==================== WEEK SCREEN ====================
+function renderWeekScreen() {
+  const days = getWeekDays();
+  const today = todayStr();
+
+  // Week range label
+  const start = new Date(days[0] + 'T12:00:00');
+  const end = new Date(days[6] + 'T12:00:00');
+  document.getElementById('week-range-label').textContent =
+    `${start.toLocaleDateString('es-MX',{day:'numeric',month:'short'})} — ${end.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})}`;
+
+  // Progress cards
+  const ws = getWeekStats();
+  document.getElementById('week-progress-cards').innerHTML = `
+    <div class="week-progress">
+      <div class="week-progress-pct">${ws.pct}%</div>
+      <div class="week-progress-label">Cumplimiento semanal · ${state.flexibleMode ? 'Modo flexible' : 'Modo completo'}</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" style="width:${ws.pct}%"></div>
+      </div>
+    </div>
+  `;
+
+  // 7-day grid
+  const grid = document.getElementById('week-days-grid');
+  grid.innerHTML = '';
+  const dayNames = ['L','M','X','J','V','S','D'];
+  days.forEach((d, i) => {
+    const checks = state.checks[d] || {};
+    const spiritual = !!state.spiritual[d];
+    const alcohol = state.alcohol[d];
+    const checkedCount = Object.values(checks).filter(Boolean).length;
+    const isFuture = d > today;
+    const isToday = d === today;
+
+    const col = document.createElement('div');
+    col.className = 'week-day';
+    col.innerHTML = `
+      <span class="week-day-label">${dayNames[i]}</span>
+      <span class="week-day-num ${isToday ? 'today' : isFuture ? 'future' : 'past'}">${dayNum(d)}</span>
+      <div class="week-dots">
+        <div class="dot ${checkedCount > 0 ? 'habit' : ''}"></div>
+        <div class="dot ${spiritual ? 'spiritual' : ''}"></div>
+        <div class="dot ${alcohol && alcohol.type !== 'nada' ? 'alcohol' : ''}"></div>
+      </div>
+    `;
+    grid.appendChild(col);
+  });
+
+  // Alcohol per day
+  renderAlcoholLog(days, today);
+}
+
+function renderAlcoholLog(days, today) {
+  const container = document.getElementById('alcohol-day-log');
+  container.innerHTML = '';
+  const pastDays = days.filter(d => d <= today);
+
+  pastDays.forEach(d => {
+    const alc = state.alcohol[d] || { type: null, note: '' };
+    const dayLabel = new Date(d + 'T12:00:00').toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric' });
+    const row = document.createElement('div');
+    row.style.cssText = 'margin-bottom:12px;';
+    row.innerHTML = `
+      <div style="font-size:13px;font-weight:600;color:var(--label3);margin-bottom:6px;text-transform:capitalize;">${dayLabel}</div>
+      <div class="alcohol-options">
+        <button class="alcohol-btn ${alc.type === 'nada' || !alc.type ? 'selected' : ''}" onclick="setAlcohol('${d}','nada')">
+          <span>💧</span><span>Nada</span>
+        </button>
+        <button class="alcohol-btn ${alc.type === 'cerveza' ? 'selected' : ''}" onclick="setAlcohol('${d}','cerveza')">
+          <span>🍺</span><span>Cerveza</span>
+        </button>
+        <button class="alcohol-btn ${alc.type === 'whisky' ? 'selected' : ''}" onclick="setAlcohol('${d}','whisky')">
+          <span>🥃</span><span>Whisky</span>
+        </button>
+      </div>
+      <input class="alcohol-note" placeholder="Nota opcional…" value="${alc.note || ''}"
+        onblur="saveAlcoholNote('${d}', this.value)" maxlength="100">
+    `;
+    container.appendChild(row);
+  });
+
+  // Summary
+  let nada = 0, cerveza = 0, whisky = 0;
+  pastDays.forEach(d => {
+    const t = state.alcohol[d]?.type;
+    if (!t || t === 'nada') nada++;
+    else if (t === 'cerveza') cerveza++;
+    else if (t === 'whisky') whisky++;
+  });
+  document.getElementById('alcohol-summary').innerHTML = `
+    <div class="alc-sum-item"><div class="alc-sum-emoji">💧</div><span class="alc-sum-count">${nada}</span><div class="alc-sum-label">Sin alcohol</div></div>
+    <div class="alc-sum-item"><div class="alc-sum-emoji">🍺</div><span class="alc-sum-count">${cerveza}</span><div class="alc-sum-label">Cerveza</div></div>
+    <div class="alc-sum-item"><div class="alc-sum-emoji">🥃</div><span class="alc-sum-count">${whisky}</span><div class="alc-sum-label">Whisky</div></div>
+  `;
+}
+
+function setAlcohol(dateStr, type) {
+  if (!state.alcohol[dateStr]) state.alcohol[dateStr] = { type: null, note: '' };
+  state.alcohol[dateStr].type = type;
+  saveState();
+  renderWeekScreen();
+}
+
+function saveAlcoholNote(dateStr, note) {
+  if (!state.alcohol[dateStr]) state.alcohol[dateStr] = { type: 'nada', note: '' };
+  state.alcohol[dateStr].note = note;
+  saveState();
+}
+
+// ==================== INSIGHTS ====================
+function renderInsights() {
+  const consistency = getHabitConsistency();
+  const top3 = consistency.slice(0, 3);
+  const bottom3 = consistency.filter(h => h.pct < 50).slice(-3).reverse();
+  const days = getWeekDays().filter(d => d <= todayStr());
+
+  // Best day
+  let bestDay = null, bestCount = -1;
+  days.forEach(d => {
+    const checks = state.checks[d] || {};
+    const n = Object.values(checks).filter(Boolean).length + (state.spiritual[d] ? 1 : 0);
+    if (n > bestCount) { bestCount = n; bestDay = d; }
+  });
+
+  const container = document.getElementById('insights-content');
+  container.innerHTML = `
+    <div class="section-title">Insights</div>
+
+    <div class="insight-card">
+      <div class="insight-label">🏆 Más consistentes esta semana</div>
+      ${top3.length ? top3.map(h => `
+        <div class="insight-row">
+          <span style="font-size:20px;">${h.emoji}</span>
+          <span class="insight-name">${h.name}</span>
+          <div class="insight-bar-wrap"><div class="insight-bar" style="width:${h.pct}%"></div></div>
+          <span class="insight-pct">${h.pct}%</span>
+        </div>
+      `).join('') : '<div class="empty-state"><p>Aún sin datos</p></div>'}
+    </div>
+
+    ${bottom3.length ? `
+    <div class="insight-card">
+      <div class="insight-label">💪 Oportunidad de mejora</div>
+      ${bottom3.map(h => `
+        <div class="insight-row">
+          <span style="font-size:20px;">${h.emoji}</span>
+          <span class="insight-name">${h.name}</span>
+          <div class="insight-bar-wrap"><div class="insight-bar" style="width:${h.pct}%;background:var(--warning)"></div></div>
+          <span class="insight-pct">${h.pct}%</span>
+        </div>
+      `).join('')}
+    </div>` : ''}
+
+    <div class="insight-card">
+      <div class="insight-label">📅 Mejor día de la semana</div>
+      ${bestDay ? `
+        <div style="font-size:18px;font-weight:700;margin-bottom:4px;">${new Date(bestDay+'T12:00:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}</div>
+        <div style="font-size:14px;color:var(--label3);">${bestCount} hábitos completados</div>
+      ` : '<div style="font-size:14px;color:var(--label3);">Sin datos aún</div>'}
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-label">✦ Espiritual esta semana</div>
+      ${(() => {
+        const days2 = getWeekDays().filter(d => d <= todayStr());
+        const misaDays = days2.filter(d => state.spiritual[d] === 'misa').length;
+        const comunionDays = days2.filter(d => state.spiritual[d] === 'comunion').length;
+        const total = misaDays + comunionDays;
+        return `
+          <div style="display:flex;gap:16px;">
+            <div><div style="font-size:24px;font-weight:700;color:var(--purple)">${total}</div><div style="font-size:12px;color:var(--label3);">días cumplidos</div></div>
+            <div style="flex:1">
+              <div style="font-size:13px;margin-bottom:4px;">🕊 Misa: <strong>${misaDays}</strong></div>
+              <div style="font-size:13px;">✝️ Comuniones: <strong>${comunionDays}</strong></div>
+            </div>
+          </div>
+        `;
+      })()}
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-label">🗓 Todos los hábitos</div>
+      ${consistency.map(h => `
+        <div class="insight-row">
+          <span style="font-size:18px;">${h.emoji}</span>
+          <span class="insight-name" style="font-size:13px;">${h.name}</span>
+          <div class="insight-bar-wrap"><div class="insight-bar" style="width:${h.pct}%"></div></div>
+          <span class="insight-pct">${h.pct}%</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ==================== CRYPTO NEWS ====================
+const FILTERS = [
+  { key: 'all', label: 'Todos' },
+  { key: 'bitcoin', label: 'Bitcoin' },
+  { key: 'ethereum', label: 'Ethereum' },
+  { key: 'regulacion', label: 'Regulación' },
+  { key: 'mercado', label: 'Mercado' },
+  { key: 'latam', label: 'LatAm' },
+];
+
+const MOCK_NEWS = [
+  { title: 'Bitcoin supera los $95,000 USD en medio de demanda institucional récord', source: 'CoinDesk', date: 'Feb 22, 2026', url: 'https://coindesk.com', filter: 'bitcoin' },
+  { title: 'Ethereum completa actualización de red: mejoras en velocidad y reducción de fees', source: 'Decrypt', date: 'Feb 22, 2026', url: 'https://decrypt.co', filter: 'ethereum' },
+  { title: 'FED señala posición más abierta hacia activos digitales en su última reunión', source: 'CoinTelegraph', date: 'Feb 21, 2026', url: 'https://cointelegraph.com', filter: 'regulacion' },
+  { title: 'Altcoins en verde: SOL y AVAX lideran recuperación del mercado cripto', source: 'CryptoNews', date: 'Feb 21, 2026', url: 'https://cryptonews.com', filter: 'mercado' },
+  { title: 'México anuncia nuevo marco regulatorio para exchanges de criptomonedas', source: 'El Financiero', date: 'Feb 20, 2026', url: 'https://elfinanciero.com.mx', filter: 'latam' },
+  { title: 'BlackRock aumenta exposición a Bitcoin en su fondo ETF: $2.3B en 48 horas', source: 'Bloomberg Crypto', date: 'Feb 20, 2026', url: 'https://bloomberg.com', filter: 'bitcoin' },
+  { title: 'DeFi alcanza $120B en TVL: nuevo máximo histórico en 2026', source: 'DeFi Llama', date: 'Feb 19, 2026', url: 'https://defillama.com', filter: 'mercado' },
+  { title: 'Argentina lanza piloto de CBDC para pagos transfronterizos en la región', source: 'Infobae', date: 'Feb 19, 2026', url: 'https://infobae.com', filter: 'latam' },
+  { title: 'Ethereum L2s superan a mainnet en volumen de transacciones por primera vez', source: 'The Block', date: 'Feb 18, 2026', url: 'https://theblock.co', filter: 'ethereum' },
+  { title: 'G20 acuerda marco global de regulación cripto a implementarse en 2027', source: 'Reuters', date: 'Feb 18, 2026', url: 'https://reuters.com', filter: 'regulacion' },
+];
+
+let newsItems = [];
+let newsLoadedDemo = true;
+
+function renderNewsFilters() {
+  const container = document.getElementById('news-filters');
+  container.innerHTML = FILTERS.map(f => `
+    <button class="filter-btn ${state.newsFilter === f.key ? 'active' : ''}"
+      onclick="setNewsFilter('${f.key}')">${f.label}</button>
+  `).join('');
+}
+
+function setNewsFilter(key) {
+  state.newsFilter = key;
+  saveState();
+  renderNewsFilters();
+  renderNewsList();
+}
+
+function renderNewsList() {
+  const container = document.getElementById('news-list');
+  const filtered = state.newsFilter === 'all'
+    ? newsItems
+    : newsItems.filter(n => n.filter === state.newsFilter || n.title.toLowerCase().includes(state.newsFilter));
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="emoji">🔍</div><p>Sin noticias para este filtro</p></div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(n => `
+    <a class="news-card" href="${n.url}" target="_blank" rel="noopener">
+      <div class="news-source">${n.source}</div>
+      <div class="news-headline">${n.title}</div>
+      <div class="news-meta">
+        <span>${n.date}</span>
+        <span class="news-arrow">›</span>
+      </div>
+    </a>
+  `).join('');
+}
+
+async function loadNews() {
+  document.getElementById('news-list').innerHTML = '<div class="news-loading"><span class="spin">⟳</span><br>Cargando noticias…</div>';
+  document.getElementById('news-demo-notice').innerHTML = '';
+
+  try {
+    // Try to fetch from a CORS-enabled RSS/API
+    // CoinDesk RSS via rss2json free service
+    const API_URL = 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.coindesk.com%2Farc%2Foutboundfeeds%2Frss%2F';
+    const res = await fetch(API_URL, { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) throw new Error('Network error');
+    const data = await res.json();
+    if (data.status !== 'ok' || !data.items?.length) throw new Error('No items');
+
+    newsItems = data.items.slice(0, 15).map(item => ({
+      title: item.title,
+      source: 'CoinDesk',
+      date: new Date(item.pubDate).toLocaleDateString('es-MX', { day:'numeric', month:'short', year:'numeric' }),
+      url: item.link,
+      filter: classifyNews(item.title),
+    }));
+    newsLoadedDemo = false;
+    document.getElementById('news-updated-label').textContent = 'Actualizado ahora';
+  } catch(e) {
+    // Fall back to mock
+    newsItems = [...MOCK_NEWS];
+    newsLoadedDemo = true;
+    document.getElementById('news-demo-notice').innerHTML = `
+      <div class="news-demo-notice">
+        ℹ️ No se pudo cargar noticias en vivo (CORS/red). Mostrando noticias de ejemplo.
+      </div>`;
+    document.getElementById('news-updated-label').textContent = 'Modo demo';
+  }
+
+  renderNewsFilters();
+  renderNewsList();
+}
+
+function classifyNews(title) {
+  const t = title.toLowerCase();
+  if (t.includes('bitcoin') || t.includes('btc')) return 'bitcoin';
+  if (t.includes('ethereum') || t.includes('eth')) return 'ethereum';
+  if (t.includes('regul') || t.includes('sec') || t.includes('ley') || t.includes('marco')) return 'regulacion';
+  if (t.includes('latam') || t.includes('mexico') || t.includes('argentina') || t.includes('colombia') || t.includes('brasil')) return 'latam';
+  return 'mercado';
+}
+
+function refreshNews() {
+  const btn = document.getElementById('news-refresh-btn');
+  btn.textContent = '🔄';
+  btn.style.animation = 'spin 1s linear infinite';
+  setTimeout(() => btn.style.animation = '', 2000);
+  loadNews();
+}
+
+// ==================== TAB NAVIGATION ====================
+function switchTab(tab, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + tab).classList.add('active');
+  btn.classList.add('active');
+
+  if (tab === 'semana') renderWeekScreen();
+  else if (tab === 'insights') renderInsights();
+  else if (tab === 'cripto') {
+    renderNewsFilters();
+    if (newsItems.length === 0) loadNews();
+    else renderNewsList();
+  } else if (tab === 'hoy') renderAll();
+}
+
+// ==================== MODALS ====================
+function openSettings() {
+  const sw = document.getElementById('switch-flexible');
+  sw.classList.toggle('on', state.flexibleMode);
+  document.getElementById('input-daily-goal').value = state.dailyGoal;
+  document.getElementById('modal-settings').classList.add('open');
+}
+
+function toggleFlexible() {
+  state.flexibleMode = !state.flexibleMode;
+  document.getElementById('switch-flexible').classList.toggle('on', state.flexibleMode);
+  saveState();
+  renderAll();
+}
+
+function saveDailyGoal(val) {
+  const n = parseInt(val);
+  if (n >= 1 && n <= 10) { state.dailyGoal = n; saveState(); renderAll(); }
+}
+
+function openAddHabit() {
+  editingHabitId = null;
+  document.getElementById('modal-habit-title').textContent = 'Nuevo hábito';
+  document.getElementById('input-habit-name').value = '';
+  document.getElementById('input-habit-emoji').value = '';
+  document.getElementById('input-habit-goal').value = '';
+  document.getElementById('btn-delete-habit').style.display = 'none';
+  document.getElementById('modal-add-habit').classList.add('open');
+  setTimeout(() => document.getElementById('input-habit-name').focus(), 300);
+}
+
+function openEditHabit(habitId) {
+  editingHabitId = habitId;
+  const h = state.habits.find(h => h.id === habitId);
+  if (!h) return;
+  document.getElementById('modal-habit-title').textContent = 'Editar hábito';
+  document.getElementById('input-habit-name').value = h.name;
+  document.getElementById('input-habit-emoji').value = h.emoji || '';
+  document.getElementById('input-habit-goal').value = h.goal || '';
+  document.getElementById('btn-delete-habit').style.display = 'block';
+  closeModal('modal-habit-detail');
+  document.getElementById('modal-add-habit').classList.add('open');
+}
+
+function saveHabit() {
+  const name = document.getElementById('input-habit-name').value.trim();
+  if (!name) { showToast('Escribe un nombre ✏️'); return; }
+  const emoji = document.getElementById('input-habit-emoji').value.trim() || '📌';
+  const goal = document.getElementById('input-habit-goal').value.trim();
+
+  if (editingHabitId) {
+    const idx = state.habits.findIndex(h => h.id === editingHabitId);
+    if (idx !== -1) state.habits[idx] = { ...state.habits[idx], name, emoji, goal };
+  } else {
+    const id = 'h' + Date.now();
+    state.habits.push({ id, name, emoji, goal });
+  }
+  saveState();
+  closeModal('modal-add-habit');
+  renderAll();
+  showToast(editingHabitId ? 'Hábito actualizado ✅' : 'Hábito añadido ✅');
+}
+
+function deleteHabitConfirm() {
+  if (!editingHabitId) return;
+  if (!confirm('¿Eliminar este hábito? Se perderá su historial.')) return;
+  state.habits = state.habits.filter(h => h.id !== editingHabitId);
+  saveState();
+  closeModal('modal-add-habit');
+  renderAll();
+  showToast('Hábito eliminado');
+}
+
+function openHabitDetail(habitId) {
+  const h = state.habits.find(h => h.id === habitId);
+  if (!h) return;
+  const streak = getHabitStreak(habitId);
+  const consistency = getHabitConsistency().find(c => c.id === habitId);
+  const days = getWeekDays();
+  const today = todayStr();
+
+  const container = document.getElementById('modal-detail-content');
+  container.innerHTML = `
+    <div style="text-align:center;margin-bottom:16px;">
+      <div style="font-size:48px;margin-bottom:8px;">${h.emoji}</div>
+      <div style="font-size:20px;font-weight:700;">${h.name}</div>
+      ${h.goal ? `<div style="font-size:14px;color:var(--label3);margin-top:4px;">Meta: ${h.goal}</div>` : ''}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+      <div style="background:var(--fill2);border-radius:12px;padding:14px;text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:var(--warning)">${streak}🔥</div>
+        <div style="font-size:12px;color:var(--label3);">Racha actual</div>
+      </div>
+      <div style="background:var(--fill2);border-radius:12px;padding:14px;text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:var(--success)">${consistency?.pct || 0}%</div>
+        <div style="font-size:12px;color:var(--label3);">Esta semana</div>
+      </div>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div style="font-size:13px;font-weight:500;color:var(--label3);margin-bottom:8px;">ESTA SEMANA</div>
+      <div class="history-dots">
+        ${days.map(d => `<div class="h-dot${d <= today && state.checks[d]?.[habitId] ? ' done' : ''}${d === today ? ' today-dot' : ''}" title="${d}"></div>`).join('')}
+      </div>
+    </div>
+    <button class="btn-secondary" onclick="openEditHabit('${h.id}')">Editar hábito ✏️</button>
+  `;
+  document.getElementById('modal-habit-detail').classList.add('open');
+}
+
+function confirmResetWeek() {
+  if (!confirm('¿Resetear todos los checks de esta semana? No se puede deshacer.')) return;
+  const days = getWeekDays();
+  days.forEach(d => {
+    delete state.checks[d];
+    delete state.spiritual[d];
+  });
+  saveState();
+  closeModal('modal-settings');
+  renderAll();
+  showToast('Semana reseteada');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// Close modal on backdrop click
+document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) backdrop.classList.remove('open');
+  });
+});
+
+// ==================== TOAST ====================
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ==================== INIT ====================
+function init() {
+  loadState();
+  renderAll();
+}
+
+init();
+
+/*
+===============================================================================
+INSTRUCCIONES PARA PUBLICAR Y USAR EN IPHONE
+===============================================================================
+
+1. PUBLICAR EN GITHUB PAGES:
+   - Crea un repositorio en GitHub (ej: "habitos-app")
+   - Sube este archivo como "index.html" en la rama main
+   - Ve a Settings → Pages → Source: Deploy from branch (main, root)
+   - En ~2 minutos estará en: https://TU_USUARIO.github.io/habitos-app
+
+2. AGREGAR A PANTALLA DE INICIO EN IPHONE:
+   - Abre Safari en tu iPhone
+   - Ve a la URL de tu GitHub Pages
+   - Toca el botón de compartir (cuadrado con flecha hacia arriba)
+   - Desplázate y toca "Añadir a pantalla de inicio"
+   - Ponle nombre (ej: "Hábitos") y toca "Añadir"
+   - La app aparecerá en tu pantalla de inicio con ícono propio
+   - Al abrirla desde el ícono, se ve como app nativa iOS (sin barra del navegador)
+
+3. NOTAS DE USO:
+   - Los datos se guardan en localStorage (solo en ese dispositivo/navegador)
+   - Si quieres sincronizar entre dispositivos, considera añadir un backend simple
+   - Las noticias cripto intentan cargar en vivo; si falla (CORS), muestra demo
+   - Para personalizar hábitos adicionales, usa el botón "Añadir hábito"
+
+===============================================================================
+*/
+</script>
+</body>
+</html>
+```
